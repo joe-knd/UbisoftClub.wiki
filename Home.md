@@ -7,7 +7,7 @@ this demo needs net core 2.2 to run, if a deployment package is generated, it co
 
 ## How to run:
 
-the first thing to do is clone this repo and then open a terminal or a powerShell (windows)
+the first thing to do is clone this repo and then open a terminal or a powerShell (windows),
 change to the directory where you have cloned the repository, and go to the folder "Ubisoft.Club.Api" inside the Source folder
 
 execute the command
@@ -18,9 +18,9 @@ when finished execute
 
 `dotnet run`
 
-if you are in Windows and have visual studio you can open the solution and hit F5, this will restore the nuget packages, compile and run.
+if you are in Windows and have visual studio, you can open the solution and hit F5, this will restore the nuget packages, compile and run.
 
-depending on how you run the microservice the port could change, using dotnet will be http://localhost:5000 if is with visual studio will be another http://localhost:62072, we will set this url as the base url for the feedback api
+depending on how you run the microservice, the port could change, using dotnet will be http://localhost:5000. If is with visual studio will be another http://localhost:62072, we will set this url as the base url for the feedback api
 
 to run the tests you only need to do 
 
@@ -38,16 +38,16 @@ the list of the methods available are:
 ### POST 
 <BaseUrl>/api/Feedback
 
-is expected to provide as a header the userId as "Ubi-UserId", is an string
-also is expected to provide a json body with the following schema
+is expected to provide as a header the userId as "Ubi-UserId", is an string,
+also is expected to be provided a json body with the following schema
 
 `{
 	sessionId: "43B5BB82-AC62-4029-B66B-0BE295D2045D",
 	Rate: 3
 }`
 
-where the sessionId is a Guid from the current game session and the Rate is the rate given by the user.
-when the method is completed it will return an schema like this:
+Where the sessionId is a Guid from the current game session and the Rate is the rate given by the user.
+When the method is completed it will return an schema like this:
 
 `{
     "id": {
@@ -69,8 +69,8 @@ Also, it won't let you create another feedback with the same user and the same s
 <BaseUrl>/api/Feedback/GetAllFeedback
 <BaseUrl>/api/Feedback/GetAllFeedback/<rate>
 
-these methods will return all the feedback available without considering the user (it won't be necessary to specify the header for the user)
-these methods are pretty similar, it will return the last 15 records available (if exists), the difference is that in the second format of the url we specify in <rate> the filter by rate that we want to return, if we specify 5, it will return all feedbacks from all user users with rate 5
+These methods will return all the feedback available without considering the user (it won't be necessary to specify the header for the user).
+These methods are pretty similar, it will return the last 15 records available (if exists), the difference is that in the second format of the url, we specify in <rate> the filter by rate that we want to return, if we specify 5, it will return all feedbacks from all user users with rate 5
 
 the return will be a similar json like the one when a feedback is being created, but it might contain multiple documents depending on how many feedbacks we have in the database.
 
@@ -134,7 +134,7 @@ it was necessary only one collection in the database and the structure is like t
 the solution is based in net core asp.net mvc web api template, use a multilayer architecture and implements dependency injection instead of instanciate the objects. this allow us to write unit tests eslay.
 
 ## Unit test
-Some unit tests were added, however there is a improvement there cause can be added more scenarios and more tests for other modules, due to the short time I had to get this to work was impossible for me (I had only a day and a half due to other commitments that I already had)
+Some unit tests were added, however there is a improvement there cause can be added more scenarios and more tests for other modules, due to the short time I had to get this to work, was impossible for me (I had only a day and a half due to other commitments)
 
 please take a look to the code and share with me any doubts, questions, opinions and of course I'm open to feedback.
 
